@@ -1,0 +1,70 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Information</title>
+  <style>
+    body {
+      margin: 0; padding: 0;
+      display: flex; justify-content: center; align-items: center;
+      height: 100vh; background-color: #f4f9f9; font-family: Arial, sans-serif;
+    }
+    .card {
+      background: white; padding: 30px; border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.15); width: 90%; max-width: 400px;
+    }
+    h2 { text-align: center; color: #0077c2; margin-bottom: 20px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input, select {
+      width: 100%; padding: 10px; margin-bottom: 15px;
+      border: 1px solid #ccc; border-radius: 6px;
+    }
+    button {
+      width: 100%; padding: 10px; background: #0077c2;
+      color: white; border: none; border-radius: 6px; cursor: pointer;
+    }
+    button:hover { background: #005b99; }
+    .back { margin-top: 15px; text-align: center; }
+    .back a { color: #0077c2; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Contact Information</h2>
+    <form onsubmit="saveContact(event)">
+      <label>Full Name</label>
+      <input type="text" id="fullName" required>
+      <label>Phone Number</label>
+      <input type="text" id="phone" required>
+      <label>Email Address</label>
+      <input type="email" id="email" required>
+      <label>Relationship</label>
+      <select id="relationship" required>
+        <option value="">Select Relationship</option>
+        <option value="Family">Family</option>
+        <option value="Friend">Friend</option>
+        <option value="Doctor">Doctor</option>
+      </select>
+      <button type="submit">Submit</button>
+      
+    </form>
+    <div class="back"><a href="index.html">← Back to Role Selection</a></div>
+     <a href="about_page.html">About Us</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="terms and condition.html">Terms and Conditions</a>
+  </div>
+
+  <script>
+    function saveContact(e) {
+      e.preventDefault();
+      const contact = {
+        name: document.getElementById('fullName').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        relationship: document.getElementById('relationship').value
+      };
+      localStorage.setItem("contactInfo", JSON.stringify(contact));
+      alert("✅ Contact saved successfully!");
+    }
+  </script>
+</body>
+</html>

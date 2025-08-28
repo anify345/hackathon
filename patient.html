@@ -1,137 +1,129 @@
-html>
-
+<html>
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Medicine Details</title>
-
   <style>
-
     body {
-
       font-family: Arial, sans-serif;
-
       background-color: #f1f9fc;
-
       margin: 0;
-
       padding: 0;
-
       display: flex;
-
       justify-content: center;
-
       align-items: flex-start;
-
       min-height: 100vh;
-
     }
-
     .container {
-
       background: #fff;
-
       margin-top: 20px;
-
       padding: 30px 40px;
-
       border-radius: 10px;
-
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-
       width: 90%;
-
-      max-width: 500px;
-
+      max-width: 600px;
       text-align: center;
-
     }
-
-    h2 { color: #0077c2; margin-bottom: 20px; }
-
-    label { display: block; text-align: left; margin-bottom: 5px; font-weight: bold; }
-
-    input[type="number"], input[type="text"] {
-
-      width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px;
-
+    h2 {
+      color: #0077c2;
+      margin-bottom: 20px;
     }
-
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input[type="number"], input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
     button {
-
-      width: 100%; padding: 10px; background: #0077c2; color: #fff;
-
-      border: none; border-radius: 6px; cursor: pointer; font-size: 14px; margin-bottom: 15px;
-
+      width: 100%;
+      padding: 10px;
+      background: #0077c2;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: 15px;
     }
-
-    button:hover { background: #005b99; }
-
+    button:hover {
+      background: #005b99;
+    }
     .medicine-card {
-
-      background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px;
-
-      padding: 15px; margin-bottom: 15px; text-align: left;
-
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      text-align: left;
     }
-
-    .medicine-card h3 { margin-top: 0; margin-bottom: 10px; font-size: 18px; color: #333; }
-
-    .instructions { text-align: left; font-size: 13px; color: #444; margin-top: 10px; }
-
-    .back { margin-top: 20px; text-align: center; }
-
-    .back a { color: #0077c2; text-decoration: none; }
-
+    .medicine-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #333;
+    }
+    .preview {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .preview img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .instructions {
+      text-align: left;
+      font-size: 13px;
+      color: #444;
+      margin-top: 10px;
+    }
+    .back {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .back a {
+      color: #0077c2;
+      text-decoration: none;
+    }
   </style>
-
 </head>
-
 <body>
-
   <div class="container">
-
     <h2>Enter Your Medicine Details</h2>
-
     <label for="numMedicines">Number of Medicines:</label>
-
     <input type="number" id="numMedicines" placeholder="Enter number of medicines">
-
     <button onclick="createFields()">Create Fields</button>
-
     
-
     <form id="medicineForm"></form>
-
     
-
     <div class="instructions">
-
       <p><b>How to use:</b></p>
-
       <ul>
-
         <li>Enter number of medicines</li>
-
         <li>Click "Create Fields"</li>
-
-        <li>Fill details for each medicine</li>
-
+        <li>Fill details for each medicine (including images)</li>
         <li>Click "Save Medicines"</li>
-
       </ul>
-
     </div>
-
     <div class="back"><a href="index.html">← Back to Role Selection</a></div>
-
+   <br>
+   <a href="about_page.html">About Us</a> <br><br>
+    <a href="terms and condition.html">Terms and Conditions</a>
   </div>
 
 
-  <script src = 'patient.js'> </script>
-
+  <script src="patient.js">
+  </script>
 </body>
 </html>

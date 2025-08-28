@@ -46,7 +46,7 @@
 
   <div class="container">
     <h2>Did You Take Your Medicines ? <br>
-के तपाईंले आफ्नो औषधि लिनुभयो?
+        के तपाईंले आफ्नो औषधि लिनुभयो?
     </h2>
     <button onclick="submitContact()">Yes I did <br>
         मैले औषधि खाएको छु </button>
@@ -54,20 +54,12 @@
 
   <script>
     function submitContact() {
-      const name = document.getElementById("fullName").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const relation = document.getElementById("relation").value;
-
-      if (!name || !phone || !email || !relation) {
-        alert("Please fill all fields.");
-        return;
-      }
-
-      alert("Contact info submitted successfully!");
-      console.log({ name, phone, email, relation });
-
-      // You can add logic here to save data or redirect
+      alert("Thank you for confirming! पुष्टि गरेकोमा धन्यवाद!");
+      window.close(); // Close the window after confirmation
+    }
+    
+    function openNewWindow() {
+      window.open('after_reminder.html', '_blank', 'width=600,height=400');
     }
   </script>
 

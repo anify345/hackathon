@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="contact.css">
+  <title>Contact Information</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #ccc;
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      color: #3790d0;
+      margin-bottom: 20px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background-color: #338dce;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #004e85;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Patient Information <br>
+बिरामीको जानकारी
+
+    </h2>
+  <input type="text" id="fullName" placeholder="Your Name/ तपाईंको नाम" required>
+<input type="tel" id="phone" placeholder="Phone Number/ फोन नम्बर" required>
+<input type="text" id="email" placeholder="Email/ इमेल" required>
+<button onclick="submitContact(event)">Submit</button>
+ <a href="about_page.html">About Us</a> &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="terms and condition.html">Terms and Conditions</a>
+
+  </div>
+  <script>
+    function submitContact(event) {
+      event.preventDefault(); 
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      if (!name || !phone || !email) {
+        alert("Please fill all fields.");
+        return;
+      }
+
+      alert("Contact info submitted successfully!");
+      console.log({ name, phone, email});
+      localStorage.setItem("patientInfo", JSON.stringify({ name, phone, email }) );
+      nextpage()
+    }
+   
+
+      
+    function nextpage(){
+            if (!document.getElementById("fullName").value || !document.getElementById("phone").value || !document.getElementById("email").value) {
+              alert("Please fill all fields and submit before proceeding.");
+              return;
+            }
+
+            window.location.href = "patient.html";
+          }
+        
+  </script>
+
+</body>
+</html>
